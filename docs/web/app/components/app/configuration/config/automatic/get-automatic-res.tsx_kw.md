@@ -1,0 +1,141 @@
+# Keywords Index: get-automatic-res.tsx
+
+This file contains 22 extracted keywords and identifiers.
+
+## Keyword List
+
+### AppType
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### AutomaticRes
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### Button
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### ConfigPrompt
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### ConfigVar
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### Confirm
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### GetAutomaticRes
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### GroupName
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### IGetAutomaticResProps
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### Loading
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### Modal
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### OpeningStatement
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### React
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### Toast
+
+**Description**: Concept in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### genIcon
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### import
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### isValid
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### noDataIcon
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### onGenerate
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### renderLoading
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### renderNoData
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+### res
+
+**Description**: Identifier in web/app/components/app/configuration/config/automatic/get-automatic-res.tsx
+
+**Location**: `web/app/components/app/configuration/config/automatic/get-automatic-res.tsx`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

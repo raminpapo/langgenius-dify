@@ -1,0 +1,313 @@
+# Keywords: web/app/components/app/configuration/config-var
+
+## Merged Keyword Index
+
+This file aggregates keywords from all files in this directory and its subdirectories.
+
+### AppType
+
+**Found in**: index.tsx_kw.md
+
+### BracketsX
+
+**Found in**: index.tsx_kw.md
+
+### Button
+
+**Found in**: modal-foot.tsx_kw.md
+
+### ConfigContext
+
+**Found in**: index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### ConfigModal
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### ConfigSelect
+
+**Found in**: config-modal/index.tsx_kw.md, config-select/index.tsx_kw.md
+
+### ConfigString
+
+**Found in**: config-modal/index.tsx_kw.md, config-string/index.tsx_kw.md
+
+### ConfigVar
+
+**Found in**: index.tsx_kw.md
+
+### ConfirmModal
+
+**Found in**: index.tsx_kw.md
+
+### EditModal
+
+**Found in**: index.tsx_kw.md
+
+### FFFBFA
+
+**Found in**: config-select/style.module.css_kw.md
+
+### HelpCircle
+
+**Found in**: index.tsx_kw.md
+
+### IConfigModalProps
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### IConfigSelectProps
+
+**Found in**: config-select/index.tsx_kw.md
+
+### IConfigStringProps
+
+**Found in**: config-string/index.tsx_kw.md
+
+### IConfigVarProps
+
+**Found in**: index.tsx_kw.md
+
+### IInputTypeIconProps
+
+**Found in**: index.tsx_kw.md, input-type-icon.tsx_kw.md
+
+### IModalFootProps
+
+**Found in**: modal-foot.tsx_kw.md
+
+### ISelectTypeItemProps
+
+**Found in**: select-type-item/index.tsx_kw.md
+
+### Icon
+
+**Found in**: input-type-icon.tsx_kw.md, select-type-item/index.tsx_kw.md
+
+### IconMap
+
+**Found in**: input-type-icon.tsx_kw.md
+
+### IconTypeIcon
+
+**Found in**: index.tsx_kw.md
+
+### InputTypeIcon
+
+**Found in**: input-type-icon.tsx_kw.md
+
+### MAX_LENGTH
+
+**Found in**: config-string/index.tsx_kw.md
+
+### Modal
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### ModalFoot
+
+**Found in**: modal-foot.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### OperationBtn
+
+**Found in**: index.tsx_kw.md
+
+### Options
+
+**Found in**: config-modal/index.tsx_kw.md, config-select/index.tsx_kw.md
+
+### Panel
+
+**Found in**: index.tsx_kw.md
+
+### Paragraph
+
+**Found in**: input-type-icon.tsx_kw.md
+
+### Partial
+
+**Found in**: select-type-item/index.tsx_kw.md
+
+### PlusIcon
+
+**Found in**: config-select/index.tsx_kw.md
+
+### PromptVariable
+
+**Found in**: index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### React
+
+**Found in**: index.tsx_kw.md, input-type-icon.tsx_kw.md, modal-foot.tsx_kw.md, select-type-item/index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### ReactSortable
+
+**Found in**: config-select/index.tsx_kw.md
+
+### Record
+
+**Found in**: index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### RemoveIcon
+
+**Found in**: config-select/index.tsx_kw.md
+
+### SelectTypeItem
+
+**Found in**: select-type-item/index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### Solid
+
+**Found in**: select-type-item/index.tsx_kw.md
+
+### Switch
+
+**Found in**: index.tsx_kw.md
+
+### Timeout
+
+**Found in**: index.tsx_kw.md
+
+### Toast
+
+**Found in**: index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### Tooltip
+
+**Found in**: index.tsx_kw.md
+
+### TrashIcon
+
+**Found in**: index.tsx_kw.md
+
+### TypeSquare
+
+**Found in**: input-type-icon.tsx_kw.md
+
+### VarIcon
+
+**Found in**: index.tsx_kw.md
+
+### as
+
+**Found in**: index.tsx_kw.md
+
+### batchUpdatePromptVariable
+
+**Found in**: index.tsx_kw.md
+
+### classNames
+
+**Found in**: input-type-icon.tsx_kw.md
+
+### conflictTimer
+
+**Found in**: index.tsx_kw.md
+
+### const
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### currItem
+
+**Found in**: index.tsx_kw.md
+
+### didRemoveVar
+
+**Found in**: index.tsx_kw.md
+
+### handleAddVar
+
+**Found in**: index.tsx_kw.md
+
+### handleConfig
+
+**Found in**: index.tsx_kw.md
+
+### handleConfirm
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### handleRemoveVar
+
+**Found in**: index.tsx_kw.md
+
+### handleTypeChange
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### hasRepeatedItem
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### hasVar
+
+**Found in**: index.tsx_kw.md
+
+### icons
+
+**Found in**: input-type-icon.tsx_kw.md
+
+### isKeyExists
+
+**Found in**: index.tsx_kw.md
+
+### isStringInput
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### newItem
+
+**Found in**: index.tsx_kw.md
+
+### newPromptVariables
+
+**Found in**: index.tsx_kw.md
+
+### newVar
+
+**Found in**: index.tsx_kw.md
+
+### obj
+
+**Found in**: index.tsx_kw.md, config-modal/index.tsx_kw.md
+
+### optionList
+
+**Found in**: config-select/index.tsx_kw.md
+
+### promptVariableObj
+
+**Found in**: index.tsx_kw.md
+
+### removeVar
+
+**Found in**: index.tsx_kw.md
+
+### title
+
+**Found in**: config-modal/index.tsx_kw.md
+
+### typeName
+
+**Found in**: select-type-item/index.tsx_kw.md
+
+### updatePromptKey
+
+**Found in**: index.tsx_kw.md
+
+### updatePromptNameIfNameEmpty
+
+**Found in**: index.tsx_kw.md
+
+### updatePromptVariable
+
+**Found in**: index.tsx_kw.md
+
+### value
+
+**Found in**: config-string/index.tsx_kw.md, config-select/index.tsx_kw.md
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

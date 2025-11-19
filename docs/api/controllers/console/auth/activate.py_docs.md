@@ -1,0 +1,154 @@
+# Documentation: activate.py
+
+## File Metadata
+- **Path**: `api/controllers/console/auth/activate.py`
+- **Size**: 3285 bytes
+- **Lines**: 76
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.601822
+
+## Original Source
+
+```python
+import base64
+import secrets
+from datetime import datetime
+
+from flask_restful import Resource, reqparse
+
+from controllers.console import api
+from controllers.console.error import AlreadyActivateError
+from extensions.ext_database import db
+from libs.helper import email, str_len, supported_language, timezone
+from libs.password import valid_password, hash_password
+from models.account import AccountStatus, Tenant
+from services.account_service import RegisterService
+
+
+class ActivateCheckApi(Resource):
+    def get(self):
+        parser = reqparse.RequestParser()
+        parser.add_argument('workspace_id', type=str, required=False, nullable=True, location='args')
+        parser.add_argument('email', type=email, required=False, nullable=True, location='args')
+        parser.add_argument('token', type=str, required=True, nullable=False, location='args')
+        args = parser.parse_args()
+
+        workspaceId = args['workspace_id']
+        reg_email = args['email']
+        token = args['token']
+
+        invitation = RegisterService.get_invitation_if_token_valid(workspaceId, reg_email, token)
+
+        return {'is_valid': invitation is not None, 'workspace_name': invitation['tenant'].name if invitation else None}
+
+
+class ActivateApi(Resource):
+    def post(self):
+        parser = reqparse.RequestParser()
+        parser.add_argument('workspace_id', type=str, required=False, nullable=True, location='json')
+        parser.add_argument('email', type=email, required=False, nullable=True, location='json')
+        parser.add_argument('token', type=str, required=True, nullable=False, location='json')
+        parser.add_argument('name', type=str_len(30), required=True, nullable=False, location='json')
+        parser.add_argument('password', type=valid_password, required=True, nullable=False, location='json')
+        parser.add_argument('interface_language', type=supported_language, required=True, nullable=False,
+                            location='json')
+        parser.add_argument('timezone', type=timezone, required=True, nullable=False, location='json')
+        args = parser.parse_args()
+
+        invitation = RegisterService.get_invitation_if_token_valid(args['workspace_id'], args['email'], args['token'])
+        if invitation is None:
+            raise AlreadyActivateError()
+
+        RegisterService.revoke_token(args['workspace_id'], args['email'], args['token'])
+
+        account = invitation['account']
+        account.name = args['name']
+
+        # generate password salt
+        salt = secrets.token_bytes(16)
+        base64_salt = base64.b64encode(salt).decode()
+
+        # encrypt password with salt
+        password_hashed = hash_password(args['password'], salt)
+        base64_password_hashed = base64.b64encode(password_hashed).decode()
+        account.password = base64_password_hashed
+        account.password_salt = base64_salt
+        account.interface_language = args['interface_language']
+        account.timezone = args['timezone']
+        account.interface_theme = 'light'
+        account.status = AccountStatus.ACTIVE.value
+        account.initialized_at = datetime.utcnow()
+        db.session.commit()
+
+        return {'result': 'success'}
+
+
+api.add_resource(ActivateCheckApi, '/activate/check')
+api.add_resource(ActivateApi, '/activate')
+
+```
+
+## High-Level Overview
+
+This file (`activate.py`) is located at `api/controllers/console/auth` and contains 76 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (2)
+
+- `get()`
+- `post()`
+
+### Classes Defined (2)
+
+- `ActivateCheckApi`
+- `ActivateApi`
+
+### Dependencies (19)
+
+- `AccountStatus,`
+- `AlreadyActivateError`
+- `RegisterService`
+- `Resource,`
+- `api`
+- `base64`
+- `controllers.console`
+- `controllers.console.error`
+- `datetime`
+- `db`
+- `email,`
+- `extensions.ext_database`
+- `flask_restful`
+- `libs.helper`
+- `libs.password`
+
+*...and 4 more imports*
+
+## Keywords and Identifiers
+
+This file defines or uses 14 significant identifiers. See `activate.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/controllers/console/auth/`
+- See folder index: `api/controllers/console/auth/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3285 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

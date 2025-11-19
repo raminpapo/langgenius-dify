@@ -1,0 +1,217 @@
+# Keywords: web/app/components/app/configuration/features
+
+## Merged Keyword Index
+
+This file aggregates keywords from all files in this directory and its subdirectories.
+
+### Button
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### ChatGroup
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### ChatGroupProps
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### Citation
+
+**Found in**: chat-group/index.tsx_kw.md, chat-group/citation/index.tsx_kw.md
+
+### Citations
+
+**Found in**: chat-group/citation/index.tsx_kw.md
+
+### ConfigContext
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### ConfirmAddVar
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### Conversation
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### ExperienceEnchanceGroup
+
+**Found in**: experience-enchance-group/index.tsx_kw.md
+
+### FC
+
+**Found in**: chat-group/speech-to-text/index.tsx_kw.md, chat-group/citation/index.tsx_kw.md
+
+### FFFAEB
+
+**Found in**: experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### GENERATE_NUM
+
+**Found in**: experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### GroupName
+
+**Found in**: chat-group/index.tsx_kw.md, experience-enchance-group/index.tsx_kw.md
+
+### HTMLTextAreaElement
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### HelpCircle
+
+**Found in**: chat-group/suggested-questions-after-answer/index.tsx_kw.md
+
+### IOpeningStatementProps
+
+**Found in**: chat-group/index.tsx_kw.md, chat-group/opening-statement/index.tsx_kw.md
+
+### Include
+
+**Found in**: chat-group/index.tsx_kw.md, experience-enchance-group/index.tsx_kw.md
+
+### More
+
+**Found in**: experience-enchance-group/index.tsx_kw.md
+
+### MoreLikeThis
+
+**Found in**: experience-enchance-group/index.tsx_kw.md, experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### MoreLikeThisIcon
+
+**Found in**: experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### Next
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### Opener
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### Opening
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### OpeningStatement
+
+**Found in**: chat-group/index.tsx_kw.md, chat-group/opening-statement/index.tsx_kw.md
+
+### Operation
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### OperationBtn
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### Panel
+
+**Found in**: chat-group/suggested-questions-after-answer/index.tsx_kw.md, chat-group/speech-to-text/index.tsx_kw.md, chat-group/opening-statement/index.tsx_kw.md, chat-group/citation/index.tsx_kw.md, experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### React
+
+**Found in**: chat-group/index.tsx_kw.md, chat-group/suggested-questions-after-answer/index.tsx_kw.md, chat-group/speech-to-text/index.tsx_kw.md, chat-group/opening-statement/index.tsx_kw.md, chat-group/citation/index.tsx_kw.md
+
+### SpeechToText
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### SuggestedQuestionsAfterAnswer
+
+**Found in**: chat-group/index.tsx_kw.md, chat-group/suggested-questions-after-answer/index.tsx_kw.md, chat-group/speech-to-text/index.tsx_kw.md
+
+### SuggestedQuestionsAfterAnswerIcon
+
+**Found in**: chat-group/suggested-questions-after-answer/index.tsx_kw.md
+
+### Suggestion
+
+**Found in**: chat-group/index.tsx_kw.md
+
+### Tooltip
+
+**Found in**: chat-group/suggested-questions-after-answer/index.tsx_kw.md
+
+### XMarkIcon
+
+**Found in**: experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### autoAddVar
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### cancelAutoAddVar
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### coloredContent
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### handleCancel
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### handleConfirm
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### handleEdit
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### hasValue
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### headerRight
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md, experience-enchance-group/more-like-this/index.tsx_kw.md
+
+### input
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### inputRef
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### keys
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### newModelConfig
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### notIncludeKeys
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### promptKeys
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### promptVariables
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### regex
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### setFocus
+
+**Found in**: chat-group/opening-statement/index.tsx_kw.md
+
+### warningIcon
+
+**Found in**: experience-enchance-group/more-like-this/index.tsx_kw.md
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

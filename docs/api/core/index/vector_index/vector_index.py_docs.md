@@ -1,0 +1,163 @@
+# Documentation: vector_index.py
+
+## File Metadata
+- **Path**: `api/core/index/vector_index/vector_index.py`
+- **Size**: 3187 bytes
+- **Lines**: 84
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.639823
+
+## Original Source
+
+```python
+import json
+
+from flask import current_app
+from langchain.embeddings.base import Embeddings
+
+from core.index.vector_index.base import BaseVectorIndex
+from extensions.ext_database import db
+from models.dataset import Dataset, Document
+
+
+class VectorIndex:
+    def __init__(self, dataset: Dataset, config: dict, embeddings: Embeddings):
+        self._dataset = dataset
+        self._embeddings = embeddings
+        self._vector_index = self._init_vector_index(dataset, config, embeddings)
+
+    def _init_vector_index(self, dataset: Dataset, config: dict, embeddings: Embeddings) -> BaseVectorIndex:
+        vector_type = config.get('VECTOR_STORE')
+
+        if self._dataset.index_struct_dict:
+            vector_type = self._dataset.index_struct_dict['type']
+
+        if not vector_type:
+            raise ValueError(f"Vector store must be specified.")
+
+        if vector_type == "weaviate":
+            from core.index.vector_index.weaviate_vector_index import WeaviateVectorIndex, WeaviateConfig
+
+            return WeaviateVectorIndex(
+                dataset=dataset,
+                config=WeaviateConfig(
+                    endpoint=config.get('WEAVIATE_ENDPOINT'),
+                    api_key=config.get('WEAVIATE_API_KEY'),
+                    batch_size=int(config.get('WEAVIATE_BATCH_SIZE'))
+                ),
+                embeddings=embeddings
+            )
+        elif vector_type == "qdrant":
+            from core.index.vector_index.qdrant_vector_index import QdrantVectorIndex, QdrantConfig
+
+            return QdrantVectorIndex(
+                dataset=dataset,
+                config=QdrantConfig(
+                    endpoint=config.get('QDRANT_URL'),
+                    api_key=config.get('QDRANT_API_KEY'),
+                    root_path=current_app.root_path
+                ),
+                embeddings=embeddings
+            )
+        elif vector_type == "milvus":
+            from core.index.vector_index.milvus_vector_index import MilvusVectorIndex, MilvusConfig
+
+            return MilvusVectorIndex(
+                dataset=dataset,
+                config=MilvusConfig(
+                    host=config.get('MILVUS_HOST'),
+                    port=config.get('MILVUS_PORT'),
+                    user=config.get('MILVUS_USER'),
+                    password=config.get('MILVUS_PASSWORD'),
+                    secure=config.get('MILVUS_SECURE'),
+                ),
+                embeddings=embeddings
+            )
+        else:
+            raise ValueError(f"Vector store {config.get('VECTOR_STORE')} is not supported.")
+
+    def add_texts(self, texts: list[Document], **kwargs):
+        if not self._dataset.index_struct_dict:
+            self._vector_index.create(texts, **kwargs)
+            self._dataset.index_struct = json.dumps(self._vector_index.to_index_struct())
+            db.session.commit()
+            return
+
+        self._vector_index.add_texts(texts, **kwargs)
+
+    def __getattr__(self, name):
+        if self._vector_index is not None:
+            method = getattr(self._vector_index, name)
+            if callable(method):
+                return method
+
+        raise AttributeError(f"'VectorIndex' object has no attribute '{name}'")
+
+
+```
+
+## High-Level Overview
+
+This file (`vector_index.py`) is located at `api/core/index/vector_index` and contains 84 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (4)
+
+- `__init__()`
+- `_init_vector_index()`
+- `add_texts()`
+- `__getattr__()`
+
+### Classes Defined (1)
+
+- `VectorIndex`
+
+### Dependencies (17)
+
+- `BaseVectorIndex`
+- `Dataset,`
+- `Embeddings`
+- `MilvusVectorIndex,`
+- `QdrantVectorIndex,`
+- `WeaviateVectorIndex,`
+- `core.index.vector_index.base`
+- `core.index.vector_index.milvus_vector_index`
+- `core.index.vector_index.qdrant_vector_index`
+- `core.index.vector_index.weaviate_vector_index`
+- `current_app`
+- `db`
+- `extensions.ext_database`
+- `flask`
+- `json`
+
+*...and 2 more imports*
+
+## Keywords and Identifiers
+
+This file defines or uses 19 significant identifiers. See `vector_index.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/core/index/vector_index/`
+- See folder index: `api/core/index/vector_index/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3187 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

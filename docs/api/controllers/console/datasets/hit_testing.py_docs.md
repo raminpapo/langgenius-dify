@@ -1,0 +1,157 @@
+# Documentation: hit_testing.py
+
+## File Metadata
+- **Path**: `api/controllers/console/datasets/hit_testing.py`
+- **Size**: 3159 bytes
+- **Lines**: 81
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.604823
+
+## Original Source
+
+```python
+import logging
+
+from flask_login import current_user
+from libs.login import login_required
+from flask_restful import Resource, reqparse, marshal
+from werkzeug.exceptions import InternalServerError, NotFound, Forbidden
+
+import services
+from controllers.console import api
+from controllers.console.app.error import ProviderNotInitializeError, ProviderQuotaExceededError, \
+    ProviderModelCurrentlyNotSupportError
+from controllers.console.datasets.error import HighQualityDatasetOnlyError, DatasetNotInitializedError
+from controllers.console.setup import setup_required
+from controllers.console.wraps import account_initialization_required
+from core.model_providers.error import ProviderTokenNotInitError, QuotaExceededError, ModelCurrentlyNotSupportError, \
+    LLMBadRequestError
+from fields.hit_testing_fields import hit_testing_record_fields
+from services.dataset_service import DatasetService
+from services.hit_testing_service import HitTestingService
+
+
+class HitTestingApi(Resource):
+
+    @setup_required
+    @login_required
+    @account_initialization_required
+    def post(self, dataset_id):
+        dataset_id_str = str(dataset_id)
+
+        dataset = DatasetService.get_dataset(dataset_id_str)
+        if dataset is None:
+            raise NotFound("Dataset not found.")
+
+        try:
+            DatasetService.check_dataset_permission(dataset, current_user)
+        except services.errors.account.NoPermissionError as e:
+            raise Forbidden(str(e))
+
+        # only high quality dataset can be used for hit testing
+        if dataset.indexing_technique != 'high_quality':
+            raise HighQualityDatasetOnlyError()
+
+        parser = reqparse.RequestParser()
+        parser.add_argument('query', type=str, location='json')
+        args = parser.parse_args()
+
+        query = args['query']
+
+        if not query or len(query) > 250:
+            raise ValueError('Query is required and cannot exceed 250 characters')
+
+        try:
+            response = HitTestingService.retrieve(
+                dataset=dataset,
+                query=query,
+                account=current_user,
+                limit=10,
+            )
+
+            return {"query": response['query'], 'records': marshal(response['records'], hit_testing_record_fields)}
+        except services.errors.index.IndexNotInitializedError:
+            raise DatasetNotInitializedError()
+        except ProviderTokenNotInitError as ex:
+            raise ProviderNotInitializeError(ex.description)
+        except QuotaExceededError:
+            raise ProviderQuotaExceededError()
+        except ModelCurrentlyNotSupportError:
+            raise ProviderModelCurrentlyNotSupportError()
+        except LLMBadRequestError:
+            raise ProviderNotInitializeError(
+                f"No Embedding Model available. Please configure a valid provider "
+                f"in the Settings -> Model Provider.")
+        except ValueError as e:
+            raise ValueError(str(e))
+        except Exception as e:
+            logging.exception("Hit testing failed.")
+            raise InternalServerError(str(e))
+
+
+api.add_resource(HitTestingApi, '/datasets/<uuid:dataset_id>/hit-testing')
+
+```
+
+## High-Level Overview
+
+This file (`hit_testing.py`) is located at `api/controllers/console/datasets` and contains 81 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (1)
+
+- `post()`
+
+### Classes Defined (1)
+
+- `HitTestingApi`
+
+### Dependencies (28)
+
+- `DatasetService`
+- `HighQualityDatasetOnlyError,`
+- `HitTestingService`
+- `InternalServerError,`
+- `ProviderNotInitializeError,`
+- `ProviderTokenNotInitError,`
+- `Resource,`
+- `account_initialization_required`
+- `api`
+- `controllers.console`
+- `controllers.console.app.error`
+- `controllers.console.datasets.error`
+- `controllers.console.setup`
+- `controllers.console.wraps`
+- `core.model_providers.error`
+
+*...and 13 more imports*
+
+## Keywords and Identifiers
+
+This file defines or uses 30 significant identifiers. See `hit_testing.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/controllers/console/datasets/`
+- See folder index: `api/controllers/console/datasets/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3159 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

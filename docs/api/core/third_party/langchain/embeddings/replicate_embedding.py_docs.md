@@ -1,0 +1,171 @@
+# Documentation: replicate_embedding.py
+
+## File Metadata
+- **Path**: `api/core/third_party/langchain/embeddings/replicate_embedding.py`
+- **Size**: 3316 bytes
+- **Lines**: 100
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.672823
+
+## Original Source
+
+```python
+"""Wrapper around Replicate embedding models."""
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel, Extra, root_validator
+
+from langchain.embeddings.base import Embeddings
+from langchain.utils import get_from_dict_or_env
+
+
+class ReplicateEmbeddings(BaseModel, Embeddings):
+    """Wrapper around Replicate embedding models.
+
+    To use, you should have the ``replicate`` python package installed.
+    """
+
+    client: Any  #: :meta private:
+    model: str
+    """Model name to use."""
+
+    replicate_api_token: Optional[str] = None
+
+    class Config:
+        """Configuration for this pydantic object."""
+
+        extra = Extra.forbid
+
+    @root_validator()
+    def validate_environment(cls, values: Dict) -> Dict:
+        """Validate that api key and python package exists in environment."""
+        replicate_api_token = get_from_dict_or_env(
+            values, "replicate_api_token", "REPLICATE_API_TOKEN"
+        )
+        try:
+            import replicate as replicate_python
+
+            values["client"] = replicate_python.Client(api_token=replicate_api_token)
+        except ImportError:
+            raise ImportError(
+                "Could not import replicate python package. "
+                "Please install it with `pip install replicate`."
+            )
+        return values
+
+    def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        """Call out to Replicate's embedding endpoint.
+
+        Args:
+            texts: The list of texts to embed.
+
+        Returns:
+            List of embeddings, one for each text.
+        """
+        # get the model and version
+        model_str, version_str = self.model.split(":")
+        model = self.client.models.get(model_str)
+        version = model.versions.get(version_str)
+
+        # sort through the openapi schema to get the name of the first input
+        input_properties = sorted(
+            version.openapi_schema["components"]["schemas"]["Input"][
+                "properties"
+            ].items(),
+            key=lambda item: item[1].get("x-order", 0),
+        )
+        first_input_name = input_properties[0][0]
+
+        embeddings = []
+        for text in texts:
+            result = self.client.run(self.model, input={first_input_name: text})
+            embeddings.append(result[0].get('embedding'))
+
+        return [list(map(float, e)) for e in embeddings]
+
+    def embed_query(self, text: str) -> List[float]:
+        """Call out to Replicate's embedding endpoint.
+
+        Args:
+            text: The text to embed.
+
+        Returns:
+            Embeddings for the text.
+        """
+        # get the model and version
+        model_str, version_str = self.model.split(":")
+        model = self.client.models.get(model_str)
+        version = model.versions.get(version_str)
+
+        # sort through the openapi schema to get the name of the first input
+        input_properties = sorted(
+            version.openapi_schema["components"]["schemas"]["Input"][
+                "properties"
+            ].items(),
+            key=lambda item: item[1].get("x-order", 0),
+        )
+        first_input_name = input_properties[0][0]
+        result = self.client.run(self.model, input={first_input_name: text})
+        embedding = result[0].get('embedding')
+
+        return list(map(float, embedding))
+
+```
+
+## High-Level Overview
+
+This file (`replicate_embedding.py`) is located at `api/core/third_party/langchain/embeddings` and contains 100 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (3)
+
+- `validate_environment()`
+- `embed_documents()`
+- `embed_query()`
+
+### Classes Defined (2)
+
+- `ReplicateEmbeddings`
+- `Config`
+
+### Dependencies (9)
+
+- `Any,`
+- `BaseModel,`
+- `Embeddings`
+- `get_from_dict_or_env`
+- `langchain.embeddings.base`
+- `langchain.utils`
+- `pydantic`
+- `replicate`
+- `typing`
+
+## Keywords and Identifiers
+
+This file defines or uses 25 significant identifiers. See `replicate_embedding.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/core/third_party/langchain/embeddings/`
+- See folder index: `api/core/third_party/langchain/embeddings/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3316 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

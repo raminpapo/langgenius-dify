@@ -1,0 +1,293 @@
+# Keywords: web/app/components/app/configuration/dataset-config
+
+## Merged Keyword Index
+
+This file aggregates keywords from all files in this directory and its subdirectories.
+
+### AppType
+
+**Found in**: index.tsx_kw.md
+
+### BracketsX
+
+**Found in**: context-var/index.tsx_kw.md
+
+### Button
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### CardItem
+
+**Found in**: index.tsx_kw.md, card-item/index.tsx_kw.md
+
+### ChevronDownIcon
+
+**Found in**: context-var/var-picker.tsx_kw.md
+
+### ConfigContext
+
+**Found in**: index.tsx_kw.md, params-config/index.tsx_kw.md
+
+### ContextVar
+
+**Found in**: index.tsx_kw.md, context-var/index.tsx_kw.md
+
+### DataSet
+
+**Found in**: card-item/index.tsx_kw.md, select-dataset/index.tsx_kw.md
+
+### DatasetConfig
+
+**Found in**: index.tsx_kw.md
+
+### FeaturePanel
+
+**Found in**: index.tsx_kw.md
+
+### HTMLDivElement
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### HelpCircle
+
+**Found in**: context-var/index.tsx_kw.md, params-config/index.tsx_kw.md
+
+### ICardItemProps
+
+**Found in**: card-item/index.tsx_kw.md
+
+### IInputTypeIconProps
+
+**Found in**: context-var/var-picker.tsx_kw.md
+
+### IParamItemProps
+
+**Found in**: params-config/index.tsx_kw.md
+
+### ISelectDataSetProps
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### ITypeIconProps
+
+**Found in**: type-icon/index.tsx_kw.md
+
+### Icon
+
+**Found in**: index.tsx_kw.md, type-icon/index.tsx_kw.md
+
+### IconTypeIcon
+
+**Found in**: context-var/var-picker.tsx_kw.md
+
+### Link
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### Loading
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### Math
+
+**Found in**: params-config/index.tsx_kw.md
+
+### Modal
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### OperationBtn
+
+**Found in**: index.tsx_kw.md
+
+### Option
+
+**Found in**: context-var/var-picker.tsx_kw.md
+
+### PARAMS
+
+**Found in**: params-config/index.tsx_kw.md
+
+### PARAMS_KEY
+
+**Found in**: params-config/index.tsx_kw.md
+
+### ParamItem
+
+**Found in**: params-config/index.tsx_kw.md
+
+### ParamsConfig
+
+**Found in**: index.tsx_kw.md, params-config/index.tsx_kw.md
+
+### PortalToFollowElem
+
+**Found in**: context-var/var-picker.tsx_kw.md, params-config/index.tsx_kw.md
+
+### PortalToFollowElemContent
+
+**Found in**: context-var/var-picker.tsx_kw.md, params-config/index.tsx_kw.md
+
+### PortalToFollowElemTrigger
+
+**Found in**: context-var/var-picker.tsx_kw.md, params-config/index.tsx_kw.md
+
+### Props
+
+**Found in**: context-var/index.tsx_kw.md, context-var/var-picker.tsx_kw.md
+
+### React
+
+**Found in**: index.tsx_kw.md, context-var/index.tsx_kw.md, context-var/var-picker.tsx_kw.md, card-item/index.tsx_kw.md, type-icon/index.tsx_kw.md
+
+### RemoveIcon
+
+**Found in**: card-item/index.tsx_kw.md
+
+### SelectDataSet
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### Slider
+
+**Found in**: params-config/index.tsx_kw.md
+
+### Switch
+
+**Found in**: params-config/index.tsx_kw.md
+
+### TODO
+
+**Found in**: params-config/index.tsx_kw.md
+
+### Tooltip
+
+**Found in**: context-var/index.tsx_kw.md, card-item/index.tsx_kw.md, params-config/index.tsx_kw.md
+
+### TypeIcon
+
+**Found in**: card-item/index.tsx_kw.md, type-icon/index.tsx_kw.md, select-dataset/index.tsx_kw.md
+
+### VarItem
+
+**Found in**: context-var/var-picker.tsx_kw.md
+
+### VarPicker
+
+**Found in**: context-var/index.tsx_kw.md, context-var/var-picker.tsx_kw.md
+
+### as
+
+**Found in**: context-var/var-picker.tsx_kw.md
+
+### canSelectMulti
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### currItem
+
+**Found in**: context-var/index.tsx_kw.md, context-var/var-picker.tsx_kw.md
+
+### currentEnableState
+
+**Found in**: params-config/index.tsx_kw.md
+
+### currentValue
+
+**Found in**: params-config/index.tsx_kw.md
+
+### handleParamChange
+
+**Found in**: params-config/index.tsx_kw.md
+
+### handleSelect
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### handleSelectContextVar
+
+**Found in**: index.tsx_kw.md
+
+### handleSwitch
+
+**Found in**: params-config/index.tsx_kw.md
+
+### hasData
+
+**Found in**: index.tsx_kw.md
+
+### hasNoData
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### iconMap
+
+**Found in**: type-icon/index.tsx_kw.md
+
+### isSelected
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### len
+
+**Found in**: type-icon/index.tsx_kw.md
+
+### listRef
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### newItem
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### newList
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### newModelConfig
+
+**Found in**: index.tsx_kw.md
+
+### newSelected
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### notOutRangeValue
+
+**Found in**: params-config/index.tsx_kw.md
+
+### notSetVar
+
+**Found in**: context-var/index.tsx_kw.md, context-var/var-picker.tsx_kw.md
+
+### onRemove
+
+**Found in**: index.tsx_kw.md
+
+### promptVariables
+
+**Found in**: index.tsx_kw.md
+
+### promptVariablesToSelect
+
+**Found in**: index.tsx_kw.md
+
+### selectedContextVar
+
+**Found in**: index.tsx_kw.md
+
+### selectedIds
+
+**Found in**: index.tsx_kw.md
+
+### toggleSelect
+
+**Found in**: select-dataset/index.tsx_kw.md
+
+### value
+
+**Found in**: params-config/index.tsx_kw.md
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

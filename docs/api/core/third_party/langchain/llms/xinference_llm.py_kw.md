@@ -1,0 +1,177 @@
+# Keywords Index: xinference_llm.py
+
+This file contains 28 extracted keywords and identifiers.
+
+## Keyword List
+
+### Args
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Call
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### CallbackManagerForLLMRun
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### ChatglmCppGenerateConfig
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Client
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Generator
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### List
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### LlamaCppGenerateConfig
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Mapping
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### None
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Optional
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Please
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### PytorchGenerateConfig
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### RESTfulChatModelHandle
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### RESTfulChatglmCppChatModelHandle
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### RESTfulGenerateModelHandle
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Return
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Returns
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Union
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### ValueError
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### XinferenceLLM
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### Yields
+
+**Description**: Concept in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### __init__
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### _call
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### _identifying_params
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### _llm_type
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### _stream_generate
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+### of
+
+**Description**: Identifier in api/core/third_party/langchain/llms/xinference_llm.py
+
+**Location**: `api/core/third_party/langchain/llms/xinference_llm.py`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

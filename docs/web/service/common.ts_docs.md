@@ -1,0 +1,257 @@
+# Documentation: common.ts
+
+## File Metadata
+- **Path**: `web/service/common.ts`
+- **Size**: 8375 bytes
+- **Lines**: 199
+- **Extension**: `.ts`
+- **Last Modified**: 2025-11-19T02:11:18.336831
+
+## Original Source
+
+```typescript
+import type { Fetcher } from 'swr'
+import { del, get, patch, post, put } from './base'
+import type {
+  AccountIntegrate, CommonResponse, DataSourceNotion,
+  DocumentsLimitResponse,
+  FileUploadConfigResponse,
+  ICurrentWorkspace,
+  IWorkspace, InvitationResponse, LangGeniusVersionResponse, Member,
+  OauthResponse, PluginProvider, Provider, ProviderAnthropicToken, ProviderAzureToken,
+  SetupStatusResponse, UserProfileOriginResponse,
+} from '@/models/common'
+import type {
+  UpdateOpenAIKeyResponse,
+  ValidateOpenAIKeyResponse,
+} from '@/models/app'
+import type { BackendModel, ProviderMap } from '@/app/components/header/account-setting/model-page/declarations'
+
+export const login: Fetcher<CommonResponse & { data: string }, { url: string; body: Record<string, any> }> = ({ url, body }) => {
+  return post(url, { body }) as Promise<CommonResponse & { data: string }>
+}
+
+export const setup: Fetcher<CommonResponse, { body: Record<string, any> }> = ({ body }) => {
+  return post<CommonResponse>('/setup', { body })
+}
+
+export const fetchSetupStatus = () => {
+  return get<SetupStatusResponse>('/setup')
+}
+
+export const fetchUserProfile: Fetcher<UserProfileOriginResponse, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<UserProfileOriginResponse>(url, params, { needAllResponseContent: true })
+}
+
+export const updateUserProfile: Fetcher<CommonResponse, { url: string; body: Record<string, any> }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const logout: Fetcher<CommonResponse, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<CommonResponse>(url, params)
+}
+
+export const fetchLanggeniusVersion: Fetcher<LangGeniusVersionResponse, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<LangGeniusVersionResponse>(url, { params })
+}
+
+export const oauth: Fetcher<OauthResponse, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<OauthResponse>(url, { params })
+}
+
+export const oneMoreStep: Fetcher<CommonResponse, { url: string; body: Record<string, any> }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const fetchMembers: Fetcher<{ accounts: Member[] | null }, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<{ accounts: Member[] | null }>(url, { params })
+}
+
+export const fetchProviders: Fetcher<Provider[] | null, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<Provider[] | null>(url, { params })
+}
+
+export const validateProviderKey: Fetcher<ValidateOpenAIKeyResponse, { url: string; body: { token: string } }> = ({ url, body }) => {
+  return post<ValidateOpenAIKeyResponse>(url, { body })
+}
+export const updateProviderAIKey: Fetcher<UpdateOpenAIKeyResponse, { url: string; body: { token: string | ProviderAzureToken | ProviderAnthropicToken } }> = ({ url, body }) => {
+  return post<UpdateOpenAIKeyResponse>(url, { body })
+}
+
+export const fetchAccountIntegrates: Fetcher<{ data: AccountIntegrate[] | null }, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<{ data: AccountIntegrate[] | null }>(url, { params })
+}
+
+export const inviteMember: Fetcher<InvitationResponse, { url: string; body: Record<string, any> }> = ({ url, body }) => {
+  return post<InvitationResponse>(url, { body })
+}
+
+export const updateMemberRole: Fetcher<CommonResponse, { url: string; body: Record<string, any> }> = ({ url, body }) => {
+  return put<CommonResponse>(url, { body })
+}
+
+export const deleteMemberOrCancelInvitation: Fetcher<CommonResponse, { url: string }> = ({ url }) => {
+  return del<CommonResponse>(url)
+}
+
+export const fetchFilePreview: Fetcher<{ content: string }, { fileID: string }> = ({ fileID }) => {
+  return get<{ content: string }>(`/files/${fileID}/preview`)
+}
+
+export const fetchCurrentWorkspace: Fetcher<ICurrentWorkspace, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<ICurrentWorkspace>(url, { params })
+}
+
+export const fetchWorkspaces: Fetcher<{ workspaces: IWorkspace[] }, { url: string; params: Record<string, any> }> = ({ url, params }) => {
+  return get<{ workspaces: IWorkspace[] }>(url, { params })
+}
+
+export const switchWorkspace: Fetcher<CommonResponse & { new_tenant: IWorkspace }, { url: string; body: Record<string, any> }> = ({ url, body }) => {
+  return post<CommonResponse & { new_tenant: IWorkspace }>(url, { body })
+}
+
+export const fetchDataSource: Fetcher<{ data: DataSourceNotion[] }, { url: string }> = ({ url }) => {
+  return get<{ data: DataSourceNotion[] }>(url)
+}
+
+export const syncDataSourceNotion: Fetcher<CommonResponse, { url: string }> = ({ url }) => {
+  return get<CommonResponse>(url)
+}
+
+export const updateDataSourceNotionAction: Fetcher<CommonResponse, { url: string }> = ({ url }) => {
+  return patch<CommonResponse>(url)
+}
+
+export const fetchPluginProviders: Fetcher<PluginProvider[] | null, string> = (url) => {
+  return get<PluginProvider[] | null>(url)
+}
+
+export const validatePluginProviderKey: Fetcher<ValidateOpenAIKeyResponse, { url: string; body: { credentials: any } }> = ({ url, body }) => {
+  return post<ValidateOpenAIKeyResponse>(url, { body })
+}
+export const updatePluginProviderAIKey: Fetcher<UpdateOpenAIKeyResponse, { url: string; body: { credentials: any } }> = ({ url, body }) => {
+  return post<UpdateOpenAIKeyResponse>(url, { body })
+}
+
+export const invitationCheck: Fetcher<CommonResponse & { is_valid: boolean; workspace_name: string }, { url: string; params: { workspace_id: string; email: string; token: string } }> = ({ url, params }) => {
+  return get<CommonResponse & { is_valid: boolean; workspace_name: string }>(url, { params })
+}
+
+export const activateMember: Fetcher<CommonResponse, { url: string; body: any }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const fetchModelProviders: Fetcher<ProviderMap, string> = (url) => {
+  return get<ProviderMap>(url)
+}
+
+export const fetchModelList: Fetcher<BackendModel[], string> = (url) => {
+  return get<BackendModel[]>(url)
+}
+
+export const validateModelProvider: Fetcher<ValidateOpenAIKeyResponse, { url: string; body: any }> = ({ url, body }) => {
+  return post<ValidateOpenAIKeyResponse>(url, { body })
+}
+
+export const setModelProvider: Fetcher<CommonResponse, { url: string; body: any }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const deleteModelProvider: Fetcher<CommonResponse, { url: string }> = ({ url }) => {
+  return del<CommonResponse>(url)
+}
+
+export const changeModelProviderPriority: Fetcher<CommonResponse, { url: string; body: any }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const setModelProviderModel: Fetcher<CommonResponse, { url: string; body: any }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const deleteModelProviderModel: Fetcher<CommonResponse, { url: string }> = ({ url }) => {
+  return del<CommonResponse>(url)
+}
+
+export const getPayUrl: Fetcher<{ url: string }, string> = (url) => {
+  return get<{ url: string }>(url)
+}
+
+export const fetchDefaultModal: Fetcher<BackendModel, string> = (url) => {
+  return get<BackendModel>(url)
+}
+
+export const updateDefaultModel: Fetcher<CommonResponse, { url: string; body: any }> = ({ url, body }) => {
+  return post<CommonResponse>(url, { body })
+}
+
+export const submitFreeQuota: Fetcher<{ type: string; redirect_url?: string; result?: string }, string> = (url) => {
+  return post<{ type: string; redirect_url?: string; result?: string }>(url)
+}
+
+export const fetchFileUploadConfig: Fetcher<FileUploadConfigResponse, { url: string }> = ({ url }) => {
+  return get<FileUploadConfigResponse>(url)
+}
+
+export const fetchDocumentsLimit: Fetcher<DocumentsLimitResponse, string> = (url) => {
+  return get<DocumentsLimitResponse>(url)
+}
+
+export const fetchFreeQuotaVerify: Fetcher<{ result: string; flag: boolean; reason: string }, string> = (url) => {
+  return get(url) as Promise<{ result: string; flag: boolean; reason: string }>
+}
+
+export const fetchNotionConnection: Fetcher<{ data: string }, string> = (url) => {
+  return get(url) as Promise<{ data: string }>
+}
+
+export const fetchDataSourceNotionBinding: Fetcher<{ result: string }, string> = (url) => {
+  return get(url) as Promise<{ result: string }>
+}
+
+```
+
+## High-Level Overview
+
+This file (`common.ts`) is located at `web/service` and contains 199 lines of code.
+
+## Detailed Code Analysis
+
+### Dependencies (7)
+
+- `'./base'`
+- `'@/app/components/header/account-setting/model-page/declarations'`
+- `'@/models/app'`
+- `'@/models/common'`
+- `'swr'`
+- `type`
+- `{`
+
+## Keywords and Identifiers
+
+This file defines or uses 70 significant identifiers. See `common.ts_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `web/service/`
+- See folder index: `web/service/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 8375 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

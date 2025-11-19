@@ -1,0 +1,155 @@
+# Documentation: web_conversation_service.py
+
+## File Metadata
+- **Path**: `api/services/web_conversation_service.py`
+- **Size**: 3209 bytes
+- **Lines**: 80
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.713824
+
+## Original Source
+
+```python
+from typing import Optional, Union
+
+from libs.infinite_scroll_pagination import InfiniteScrollPagination
+from extensions.ext_database import db
+from models.account import Account
+from models.model import App, EndUser
+from models.web import PinnedConversation
+from services.conversation_service import ConversationService
+
+
+class WebConversationService:
+    @classmethod
+    def pagination_by_last_id(cls, app_model: App, user: Optional[Union[Account | EndUser]],
+                              last_id: Optional[str], limit: int, pinned: Optional[bool] = None) -> InfiniteScrollPagination:
+        include_ids = None
+        exclude_ids = None
+        if pinned is not None:
+            pinned_conversations = db.session.query(PinnedConversation).filter(
+                PinnedConversation.app_id == app_model.id,
+                PinnedConversation.created_by_role == ('account' if isinstance(user, Account) else 'end_user'),
+                PinnedConversation.created_by == user.id
+            ).order_by(PinnedConversation.created_at.desc()).all()
+            pinned_conversation_ids = [pc.conversation_id for pc in pinned_conversations]
+            if pinned:
+                include_ids = pinned_conversation_ids
+            else:
+                exclude_ids = pinned_conversation_ids
+
+        return ConversationService.pagination_by_last_id(
+            app_model=app_model,
+            user=user,
+            last_id=last_id,
+            limit=limit,
+            include_ids=include_ids,
+            exclude_ids=exclude_ids
+        )
+
+    @classmethod
+    def pin(cls, app_model: App, conversation_id: str, user: Optional[Union[Account | EndUser]]):
+        pinned_conversation = db.session.query(PinnedConversation).filter(
+            PinnedConversation.app_id == app_model.id,
+            PinnedConversation.conversation_id == conversation_id,
+            PinnedConversation.created_by_role == ('account' if isinstance(user, Account) else 'end_user'),
+            PinnedConversation.created_by == user.id
+        ).first()
+
+        if pinned_conversation:
+            return
+
+        conversation = ConversationService.get_conversation(
+            app_model=app_model,
+            conversation_id=conversation_id,
+            user=user
+        )
+
+        pinned_conversation = PinnedConversation(
+            app_id=app_model.id,
+            conversation_id=conversation.id,
+            created_by_role='account' if isinstance(user, Account) else 'end_user',
+            created_by=user.id
+        )
+
+        db.session.add(pinned_conversation)
+        db.session.commit()
+
+    @classmethod
+    def unpin(cls, app_model: App, conversation_id: str, user: Optional[Union[Account | EndUser]]):
+        pinned_conversation = db.session.query(PinnedConversation).filter(
+            PinnedConversation.app_id == app_model.id,
+            PinnedConversation.conversation_id == conversation_id,
+            PinnedConversation.created_by_role == ('account' if isinstance(user, Account) else 'end_user'),
+            PinnedConversation.created_by == user.id
+        ).first()
+
+        if not pinned_conversation:
+            return
+
+        db.session.delete(pinned_conversation)
+        db.session.commit()
+
+```
+
+## High-Level Overview
+
+This file (`web_conversation_service.py`) is located at `api/services` and contains 80 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (3)
+
+- `pagination_by_last_id()`
+- `pin()`
+- `unpin()`
+
+### Classes Defined (1)
+
+- `WebConversationService`
+
+### Dependencies (14)
+
+- `Account`
+- `App,`
+- `ConversationService`
+- `InfiniteScrollPagination`
+- `Optional,`
+- `PinnedConversation`
+- `db`
+- `extensions.ext_database`
+- `libs.infinite_scroll_pagination`
+- `models.account`
+- `models.model`
+- `models.web`
+- `services.conversation_service`
+- `typing`
+
+## Keywords and Identifiers
+
+This file defines or uses 12 significant identifiers. See `web_conversation_service.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/services/`
+- See folder index: `api/services/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3209 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

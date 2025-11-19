@@ -1,0 +1,165 @@
+# Documentation: cached_embedding.py
+
+## File Metadata
+- **Path**: `api/core/embedding/cached_embedding.py`
+- **Size**: 3335 bytes
+- **Lines**: 87
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.634823
+
+## Original Source
+
+```python
+import logging
+from typing import List
+
+import numpy as np
+from langchain.embeddings.base import Embeddings
+from sqlalchemy.exc import IntegrityError
+
+from core.model_providers.models.embedding.base import BaseEmbedding
+from extensions.ext_database import db
+from libs import helper
+from models.dataset import Embedding
+
+
+class CacheEmbedding(Embeddings):
+    def __init__(self, embeddings: BaseEmbedding):
+        self._embeddings = embeddings
+
+    def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        """Embed search docs."""
+        # use doc embedding cache or store if not exists
+        text_embeddings = []
+        embedding_queue_texts = []
+        for text in texts:
+            hash = helper.generate_text_hash(text)
+            embedding = db.session.query(Embedding).filter_by(model_name=self._embeddings.name, hash=hash).first()
+            if embedding:
+                text_embeddings.append(embedding.get_embedding())
+            else:
+                embedding_queue_texts.append(text)
+
+        if embedding_queue_texts:
+            try:
+                embedding_results = self._embeddings.client.embed_documents(embedding_queue_texts)
+            except Exception as ex:
+                raise self._embeddings.handle_exceptions(ex)
+            i = 0
+            normalized_embedding_results = []
+            for text in embedding_queue_texts:
+                hash = helper.generate_text_hash(text)
+
+                try:
+                    embedding = Embedding(model_name=self._embeddings.name, hash=hash)
+                    vector = embedding_results[i]
+                    normalized_embedding = (vector / np.linalg.norm(vector)).tolist()
+                    normalized_embedding_results.append(normalized_embedding)
+                    embedding.set_embedding(normalized_embedding)
+                    db.session.add(embedding)
+                    db.session.commit()
+                except IntegrityError:
+                    db.session.rollback()
+                    continue
+                except:
+                    logging.exception('Failed to add embedding to db')
+                    continue
+                finally:
+                    i += 1
+
+            text_embeddings.extend(normalized_embedding_results)
+        return text_embeddings
+
+    def embed_query(self, text: str) -> List[float]:
+        """Embed query text."""
+        # use doc embedding cache or store if not exists
+        hash = helper.generate_text_hash(text)
+        embedding = db.session.query(Embedding).filter_by(model_name=self._embeddings.name, hash=hash).first()
+        if embedding:
+            return embedding.get_embedding()
+
+        try:
+            embedding_results = self._embeddings.client.embed_query(text)
+            embedding_results = (embedding_results / np.linalg.norm(embedding_results)).tolist()
+        except Exception as ex:
+            raise self._embeddings.handle_exceptions(ex)
+
+        try:
+            embedding = Embedding(model_name=self._embeddings.name, hash=hash)
+            embedding.set_embedding(embedding_results)
+            db.session.add(embedding)
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+        except:
+            logging.exception('Failed to add embedding to db')
+
+        return embedding_results
+
+
+```
+
+## High-Level Overview
+
+This file (`cached_embedding.py`) is located at `api/core/embedding` and contains 87 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (3)
+
+- `__init__()`
+- `embed_documents()`
+- `embed_query()`
+
+### Classes Defined (1)
+
+- `CacheEmbedding`
+
+### Dependencies (16)
+
+- `BaseEmbedding`
+- `Embedding`
+- `Embeddings`
+- `IntegrityError`
+- `List`
+- `core.model_providers.models.embedding.base`
+- `db`
+- `extensions.ext_database`
+- `helper`
+- `langchain.embeddings.base`
+- `libs`
+- `logging`
+- `models.dataset`
+- `numpy`
+- `sqlalchemy.exc`
+
+*...and 1 more imports*
+
+## Keywords and Identifiers
+
+This file defines or uses 12 significant identifiers. See `cached_embedding.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/core/embedding/`
+- See folder index: `api/core/embedding/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3335 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

@@ -1,0 +1,189 @@
+# Keywords Index: audio.py
+
+This file contains 30 extracted keywords and identifiers.
+
+## Keyword List
+
+### AppModelConfig
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### AppModelConfigBrokenError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### AppUnavailableError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### AudioService
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### AudioTooLargeError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### AudioTooLargeServiceError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ChatAudioApi
+
+**Description**: Identifier in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### CompletionRequestError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### Exception
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### InstalledAppResource
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### InternalServerError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### LLMAPIConnectionError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### LLMAPIUnavailableError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### LLMAuthorizationError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### LLMBadRequestError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### LLMRateLimitError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ModelCurrentlyNotSupportError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### NoAudioUploadedError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### NoAudioUploadedServiceError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ProviderModelCurrentlyNotSupportError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ProviderNotInitializeError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ProviderNotSupportSpeechToTextError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ProviderNotSupportSpeechToTextServiceError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ProviderQuotaExceededError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ProviderTokenNotInitError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### QuotaExceededError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### UnsupportedAudioTypeError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### UnsupportedAudioTypeServiceError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### ValueError
+
+**Description**: Concept in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+### post
+
+**Description**: Identifier in api/controllers/console/explore/audio.py
+
+**Location**: `api/controllers/console/explore/audio.py`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

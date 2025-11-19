@@ -1,0 +1,225 @@
+# Documentation: debug.ts
+
+## File Metadata
+- **Path**: `web/models/debug.ts`
+- **Size**: 3687 bytes
+- **Lines**: 172
+- **Extension**: `.ts`
+- **Last Modified**: 2025-11-19T02:11:18.331831
+
+## Original Source
+
+```typescript
+import type { ModelModeType } from '@/types/app'
+export type Inputs = Record<string, string | number | object>
+
+export enum PromptMode {
+  simple = 'simple',
+  advanced = 'advanced',
+}
+
+export type PromptItem = {
+  role?: PromptRole
+  text: string
+}
+
+export type ChatPromptConfig = {
+  prompt: PromptItem[]
+}
+
+export type ConversationHistoriesRole = {
+  user_prefix: string
+  assistant_prefix: string
+}
+export type CompletionPromptConfig = {
+  prompt: PromptItem
+  conversation_histories_role: ConversationHistoriesRole
+}
+
+export type BlockStatus = {
+  context: boolean
+  history: boolean
+  query: boolean
+}
+
+export enum PromptRole {
+  system = 'system',
+  user = 'user',
+  assistant = 'assistant',
+}
+
+export type PromptVariable = {
+  key: string
+  name: string
+  type: string // "string" | "number" | "select",
+  default?: string | number
+  required: boolean
+  options?: string[]
+  max_length?: number
+  is_context_var?: boolean
+}
+
+export type CompletionParams = {
+  max_tokens: number
+  temperature: number
+  top_p: number
+  presence_penalty: number
+  frequency_penalty: number
+  stop?: string[]
+}
+
+export type ModelId = 'gpt-3.5-turbo' | 'text-davinci-003'
+
+export type PromptConfig = {
+  prompt_template: string
+  prompt_variables: PromptVariable[]
+}
+
+export type MoreLikeThisConfig = {
+  enabled: boolean
+}
+
+export type SuggestedQuestionsAfterAnswerConfig = MoreLikeThisConfig
+
+export type SpeechToTextConfig = MoreLikeThisConfig
+
+export type CitationConfig = MoreLikeThisConfig
+
+export type RetrieverResourceConfig = MoreLikeThisConfig
+
+// frontend use. Not the same as backend
+export type ModelConfig = {
+  provider: string // LLM Provider: for example "OPENAI"
+  model_id: string
+  mode: ModelModeType
+  configs: PromptConfig
+  opening_statement: string | null
+  more_like_this: MoreLikeThisConfig | null
+  suggested_questions_after_answer: SuggestedQuestionsAfterAnswerConfig | null
+  speech_to_text: SpeechToTextConfig | null
+  retriever_resource: RetrieverResourceConfig | null
+  dataSets: any[]
+}
+export type DatasetConfigItem = {
+  enable: boolean
+  value: number
+}
+export type DatasetConfigs = {
+  top_k: number
+  score_threshold: DatasetConfigItem
+}
+
+export type DebugRequestBody = {
+  inputs: Inputs
+  query: string
+  completion_params: CompletionParams
+  model_config: ModelConfig
+}
+
+export type DebugResponse = {
+  id: string
+  answer: string
+  created_at: string
+}
+
+export type DebugResponseStream = {
+  id: string
+  data: string
+  created_at: string
+}
+
+export type FeedBackRequestBody = {
+  message_id: string
+  rating: 'like' | 'dislike'
+  content?: string
+  from_source: 'api' | 'log'
+}
+
+export type FeedBackResponse = {
+  message_id: string
+  rating: 'like' | 'dislike'
+}
+
+// Log session list
+export type LogSessionListQuery = {
+  keyword?: string
+  start?: string // format datetime(YYYY-mm-dd HH:ii)
+  end?: string // format datetime(YYYY-mm-dd HH:ii)
+  page: number
+  limit: number // default 20. 1-100
+}
+
+export type LogSessionListResponse = {
+  data: {
+    id: string
+    conversation_id: string
+    query: string // user's query question
+    message: string // prompt send to LLM
+    answer: string
+    creat_at: string
+  }[]
+  total: number
+  page: number
+}
+
+// log session detail and debug
+export type LogSessionDetailResponse = {
+  id: string
+  cnversation_id: string
+  model_provider: string
+  query: string
+  inputs: Record<string, string | number | object>[]
+  message: string
+  message_tokens: number // number of tokens in message
+  answer: string
+  answer_tokens: number // number of tokens in answer
+  provider_response_latency: number // used time in ms
+  from_source: 'api' | 'log'
+}
+
+export type SavedMessage = {
+  id: string
+  answer: string
+}
+
+```
+
+## High-Level Overview
+
+This file (`debug.ts`) is located at `web/models` and contains 172 lines of code.
+
+## Detailed Code Analysis
+
+### Dependencies (2)
+
+- `'@/types/app'`
+- `type`
+
+## Keywords and Identifiers
+
+This file defines or uses 34 significant identifiers. See `debug.ts_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `web/models/`
+- See folder index: `web/models/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3687 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

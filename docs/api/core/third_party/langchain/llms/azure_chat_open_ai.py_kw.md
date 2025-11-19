@@ -1,0 +1,171 @@
+# Keywords Index: azure_chat_open_ai.py
+
+This file contains 27 extracted keywords and identifiers.
+
+## Keyword List
+
+### AttributeError
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### AzureChatOpenAI
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### BaseMessage
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### CallbackManagerForLLMRun
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### ChatCompletion
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### ChatGeneration
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### ChatResult
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Could
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Default
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Dict
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### EnhanceAzureChatOpenAI
+
+**Description**: Identifier in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### ImportError
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### List
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Maximum
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### None
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### OpenAI
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Optional
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Please
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Timeout
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### True
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Tuple
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Union
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### Validate
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### ValueError
+
+**Description**: Concept in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### _default_params
+
+**Description**: Identifier in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### _generate
+
+**Description**: Identifier in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+### validate_environment
+
+**Description**: Identifier in api/core/third_party/langchain/llms/azure_chat_open_ai.py
+
+**Location**: `api/core/third_party/langchain/llms/azure_chat_open_ai.py`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

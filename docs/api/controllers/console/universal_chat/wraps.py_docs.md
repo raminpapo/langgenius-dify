@@ -1,0 +1,165 @@
+# Documentation: wraps.py
+
+## File Metadata
+- **Path**: `api/controllers/console/universal_chat/wraps.py`
+- **Size**: 3221 bytes
+- **Lines**: 87
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.610823
+
+## Original Source
+
+```python
+import json
+from functools import wraps
+
+from flask_login import current_user
+from libs.login import login_required
+from flask_restful import Resource
+from controllers.console.setup import setup_required
+from controllers.console.wraps import account_initialization_required
+from extensions.ext_database import db
+from models.model import App, AppModelConfig
+
+
+def universal_chat_app_required(view=None):
+    def decorator(view):
+        @wraps(view)
+        def decorated(*args, **kwargs):
+            # get universal chat app
+            universal_app = db.session.query(App).filter(
+                App.tenant_id == current_user.current_tenant_id,
+                App.is_universal == True
+            ).first()
+
+            if universal_app is None:
+                # create universal app if not exists
+                universal_app = App(
+                    tenant_id=current_user.current_tenant_id,
+                    name='Universal Chat',
+                    mode='chat',
+                    is_universal=True,
+                    icon='',
+                    icon_background='',
+                    api_rpm=0,
+                    api_rph=0,
+                    enable_site=False,
+                    enable_api=False,
+                    status='normal'
+                )
+
+                db.session.add(universal_app)
+                db.session.flush()
+
+                app_model_config = AppModelConfig(
+                    provider="",
+                    model_id="",
+                    configs={},
+                    opening_statement='',
+                    suggested_questions=json.dumps([]),
+                    suggested_questions_after_answer=json.dumps({'enabled': True}),
+                    speech_to_text=json.dumps({'enabled': True}),
+                    retriever_resource=json.dumps({'enabled': True}),
+                    more_like_this=None,
+                    sensitive_word_avoidance=None,
+                    model=json.dumps({
+                        "provider": "openai",
+                        "name": "gpt-3.5-turbo-16k",
+                        "completion_params": {
+                            "max_tokens": 800,
+                            "temperature": 0.8,
+                            "top_p": 1,
+                            "presence_penalty": 0,
+                            "frequency_penalty": 0
+                        }
+                    }),
+                    user_input_form=json.dumps([]),
+                    pre_prompt='',
+                    agent_mode=json.dumps({"enabled": True, "strategy": "function_call", "tools": []}),
+                )
+
+                app_model_config.app_id = universal_app.id
+                db.session.add(app_model_config)
+                db.session.flush()
+
+                universal_app.app_model_config_id = app_model_config.id
+                db.session.commit()
+
+            return view(universal_app, *args, **kwargs)
+        return decorated
+
+    if view:
+        return decorator(view)
+    return decorator
+
+
+class UniversalChatResource(Resource):
+    # must be reversed if there are multiple decorators
+    method_decorators = [universal_chat_app_required, account_initialization_required, login_required, setup_required]
+
+```
+
+## High-Level Overview
+
+This file (`wraps.py`) is located at `api/controllers/console/universal_chat` and contains 87 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (3)
+
+- `universal_chat_app_required()`
+- `decorator()`
+- `decorated()`
+
+### Classes Defined (1)
+
+- `UniversalChatResource`
+
+### Dependencies (17)
+
+- `App,`
+- `Resource`
+- `account_initialization_required`
+- `controllers.console.setup`
+- `controllers.console.wraps`
+- `current_user`
+- `db`
+- `extensions.ext_database`
+- `flask_login`
+- `flask_restful`
+- `functools`
+- `json`
+- `libs.login`
+- `login_required`
+- `models.model`
+
+*...and 2 more imports*
+
+## Keywords and Identifiers
+
+This file defines or uses 11 significant identifiers. See `wraps.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/controllers/console/universal_chat/`
+- See folder index: `api/controllers/console/universal_chat/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3221 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*

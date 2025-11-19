@@ -1,0 +1,141 @@
+# Keywords Index: test_huggingface_hub_provider.py
+
+This file contains 22 extracted keywords and identifiers.
+
+## Keyword List
+
+### CUSTOM
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### CredentialsValidateFailedError
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### HfApi
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### HuggingFaceEndpointLLM
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### HuggingfaceHubProvider
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### MagicMock
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### ModelInfo
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### ModelType
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### None
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### Provider
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### ProviderModel
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### ProviderType
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### True
+
+**Description**: Concept in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### decrypt_side_effect
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### encrypt_side_effect
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_encrypt_model_credentials
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_get_model_credentials_custom
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_get_model_credentials_obfuscated
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_hosted_inference_api_is_credentials_valid_or_raise_invalid
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_hosted_inference_api_is_credentials_valid_or_raise_valid
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_inference_endpoints_is_credentials_valid_or_raise_invalid
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+### test_inference_endpoints_is_credentials_valid_or_raise_valid
+
+**Description**: Identifier in api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py
+
+**Location**: `api/tests/unit_tests/model_providers/test_huggingface_hub_provider.py`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

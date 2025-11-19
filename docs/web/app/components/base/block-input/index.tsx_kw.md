@@ -1,0 +1,189 @@
+# Keywords Index: index.tsx
+
+This file contains 30 extracted keywords and identifiers.
+
+## Keyword List
+
+### BlockInput
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### ChangeEvent
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### Focus
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### HTMLTextAreaElement
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### IBlockInputProps
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### Prevent
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### React
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### Record
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### TODO
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### TextAreaContentView
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### That
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### Then
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### Toast
+
+**Description**: Concept in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### coloredContent
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### contentEditableRef
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### editAreaClassName
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### for
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### getInputKeys
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### handleSubmit
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### highLightClassName
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### isContentChanged
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### keyObj
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### keys
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### onValueChange
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### placeholder
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### regex
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### res
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### style
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### textAreaContent
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+### value
+
+**Description**: Identifier in web/app/components/base/block-input/index.tsx
+
+**Location**: `web/app/components/base/block-input/index.tsx`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

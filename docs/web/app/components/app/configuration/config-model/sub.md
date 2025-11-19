@@ -1,0 +1,357 @@
+# Keywords: web/app/components/app/configuration/config-model
+
+## Merged Keyword Index
+
+This file aggregates keywords from all files in this directory and its subdirectories.
+
+### AlertTriangle
+
+**Found in**: index.tsx_kw.md
+
+### Balanced
+
+**Found in**: index.tsx_kw.md
+
+### CUSTOM_TONE_ID
+
+**Found in**: index.tsx_kw.md
+
+### Cache
+
+**Found in**: index.tsx_kw.md
+
+### CompletionParams
+
+**Found in**: index.tsx_kw.md
+
+### ConfigModel
+
+**Found in**: index.tsx_kw.md
+
+### FFFAEB
+
+**Found in**: index.tsx_kw.md
+
+### FinanceAndECommerce
+
+**Found in**: index.tsx_kw.md
+
+### Give
+
+**Found in**: param-item.tsx_kw.md
+
+### Group
+
+**Found in**: index.tsx_kw.md
+
+### IConfigModelProps
+
+**Found in**: index.tsx_kw.md
+
+### IModelIconProps
+
+**Found in**: model-icon.tsx_kw.md
+
+### IModelNameProps
+
+**Found in**: model-name.tsx_kw.md
+
+### IParamIteProps
+
+**Found in**: param-item.tsx_kw.md
+
+### IProviderNameProps
+
+**Found in**: provider-name.tsx_kw.md
+
+### Icon
+
+**Found in**: model-icon.tsx_kw.md
+
+### InformationCircleIcon
+
+**Found in**: index.tsx_kw.md
+
+### Loading
+
+**Found in**: index.tsx_kw.md
+
+### Math
+
+**Found in**: index.tsx_kw.md
+
+### ModelIcon
+
+**Found in**: model-icon.tsx_kw.md, index.tsx_kw.md
+
+### ModelModeType
+
+**Found in**: model-mode-type-label.tsx_kw.md, index.tsx_kw.md
+
+### ModelModeTypeLabel
+
+**Found in**: model-mode-type-label.tsx_kw.md, index.tsx_kw.md
+
+### ModelName
+
+**Found in**: model-name.tsx_kw.md, index.tsx_kw.md
+
+### ModelSelector
+
+**Found in**: index.tsx_kw.md
+
+### ModelType
+
+**Found in**: index.tsx_kw.md
+
+### Object
+
+**Found in**: index.tsx_kw.md
+
+### OpenaiGreen
+
+**Found in**: model-icon.tsx_kw.md
+
+### OpenaiViolet
+
+**Found in**: model-icon.tsx_kw.md
+
+### Panel
+
+**Found in**: index.tsx_kw.md
+
+### ParamItem
+
+**Found in**: index.tsx_kw.md, param-item.tsx_kw.md
+
+### Params
+
+**Found in**: index.tsx_kw.md
+
+### Promise
+
+**Found in**: index.tsx_kw.md
+
+### Props
+
+**Found in**: model-mode-type-label.tsx_kw.md
+
+### ProviderConfig
+
+**Found in**: model-icon.tsx_kw.md, provider-name.tsx_kw.md
+
+### ProviderEnum
+
+**Found in**: model-icon.tsx_kw.md, index.tsx_kw.md, provider-name.tsx_kw.md
+
+### ProviderName
+
+**Found in**: provider-name.tsx_kw.md
+
+### Radio
+
+**Found in**: index.tsx_kw.md
+
+### React
+
+**Found in**: model-icon.tsx_kw.md, model-mode-type-label.tsx_kw.md, model-name.tsx_kw.md, index.tsx_kw.md, provider-name.tsx_kw.md
+
+### Record
+
+**Found in**: index.tsx_kw.md
+
+### Slider
+
+**Found in**: param-item.tsx_kw.md
+
+### SlidersH
+
+**Found in**: index.tsx_kw.md
+
+### TIMES_TEMPLATE
+
+**Found in**: param-item.tsx_kw.md
+
+### TagInput
+
+**Found in**: param-item.tsx_kw.md
+
+### Toast
+
+**Found in**: index.tsx_kw.md
+
+### Tone
+
+**Found in**: index.tsx_kw.md
+
+### Tooltip
+
+**Found in**: param-item.tsx_kw.md
+
+### ableStyle
+
+**Found in**: index.tsx_kw.md
+
+### adjustedValue
+
+**Found in**: index.tsx_kw.md
+
+### allSupportParams
+
+**Found in**: index.tsx_kw.md
+
+### className
+
+**Found in**: model-icon.tsx_kw.md, index.tsx_kw.md
+
+### configContentRef
+
+**Found in**: index.tsx_kw.md
+
+### currModel
+
+**Found in**: index.tsx_kw.md
+
+### currNumPrecision
+
+**Found in**: param-item.tsx_kw.md
+
+### currParams
+
+**Found in**: index.tsx_kw.md
+
+### currParamsRule
+
+**Found in**: index.tsx_kw.md
+
+### currSupportParams
+
+**Found in**: index.tsx_kw.md
+
+### diabledStyle
+
+**Found in**: index.tsx_kw.md
+
+### ensureModelParamLoaded
+
+**Found in**: index.tsx_kw.md
+
+### fromLength
+
+**Found in**: index.tsx_kw.md
+
+### getFitPrecisionValue
+
+**Found in**: param-item.tsx_kw.md
+
+### getToIntTimes
+
+**Found in**: param-item.tsx_kw.md
+
+### getToneIcon
+
+**Found in**: index.tsx_kw.md
+
+### handleParamChange
+
+**Found in**: index.tsx_kw.md
+
+### handleSelectModel
+
+**Found in**: index.tsx_kw.md
+
+### handleToneChange
+
+**Found in**: index.tsx_kw.md
+
+### hasEnableParams
+
+**Found in**: index.tsx_kw.md
+
+### isSupportMaxToken
+
+**Found in**: index.tsx_kw.md
+
+### matchToneId
+
+**Found in**: index.tsx_kw.md
+
+### max
+
+**Found in**: index.tsx_kw.md
+
+### name
+
+**Found in**: model-name.tsx_kw.md
+
+### newAllParams
+
+**Found in**: index.tsx_kw.md
+
+### newConCompletionParams
+
+**Found in**: index.tsx_kw.md
+
+### nextParamsRule
+
+**Found in**: index.tsx_kw.md
+
+### nextSelectModelMaxToken
+
+**Found in**: index.tsx_kw.md
+
+### notOutRangeValue
+
+**Found in**: index.tsx_kw.md
+
+### prevParamsRule
+
+**Found in**: index.tsx_kw.md
+
+### remvoedCustomeTone
+
+**Found in**: index.tsx_kw.md
+
+### res
+
+**Found in**: index.tsx_kw.md
+
+### runId
+
+**Found in**: index.tsx_kw.md
+
+### selectedModel
+
+**Found in**: index.tsx_kw.md
+
+### supportI18nModelName
+
+**Found in**: model-name.tsx_kw.md
+
+### times
+
+**Found in**: param-item.tsx_kw.md
+
+### toLength
+
+**Found in**: index.tsx_kw.md
+
+### tone
+
+**Found in**: index.tsx_kw.md
+
+### toneTabBgClassName
+
+**Found in**: index.tsx_kw.md
+
+### transformValue
+
+**Found in**: index.tsx_kw.md
+
+### value
+
+**Found in**: param-item.tsx_kw.md
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

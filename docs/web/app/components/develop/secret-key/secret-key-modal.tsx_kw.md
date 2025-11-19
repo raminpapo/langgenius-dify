@@ -1,0 +1,165 @@
+# Keywords Index: secret-key-modal.tsx
+
+This file contains 26 extracted keywords and identifiers.
+
+## Keyword List
+
+### Button
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### Confirm
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### CreateApiKeyResponse
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### DateTimeFormat
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### ISecretKeyModalProps
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### Intl
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### Loading
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### Modal
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### Never
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### PlusIcon
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### SecretKeyGenerateModal
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### SecretKeyModal
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### Tooltip
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### XMarkIcon
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### YYYY
+
+**Description**: Concept in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### commonParams
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### createApikey
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### delApikey
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### fetchApiKeysList
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### formatDate
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### generateToken
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### onCreate
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### onDel
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### params
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### res
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+### timeout
+
+**Description**: Identifier in web/app/components/develop/secret-key/secret-key-modal.tsx
+
+**Location**: `web/app/components/develop/secret-key/secret-key-modal.tsx`
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

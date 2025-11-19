@@ -1,0 +1,162 @@
+# Documentation: test_openai_model.py
+
+## File Metadata
+- **Path**: `api/tests/integration_tests/models/llm/test_openai_model.py`
+- **Size**: 3077 bytes
+- **Lines**: 84
+- **Extension**: `.py`
+- **Last Modified**: 2025-11-19T02:11:17.725824
+
+## Original Source
+
+```python
+import json
+import os
+from unittest.mock import patch
+
+from langchain.schema import Generation, ChatGeneration, AIMessage
+
+from core.model_providers.providers.openai_provider import OpenAIProvider
+from core.model_providers.models.entity.message import PromptMessage, MessageType
+from core.model_providers.models.entity.model_params import ModelKwargs
+from core.model_providers.models.llm.openai_model import OpenAIModel
+from models.provider import Provider, ProviderType
+
+
+def get_mock_provider(valid_openai_api_key):
+    return Provider(
+        id='provider_id',
+        tenant_id='tenant_id',
+        provider_name='openai',
+        provider_type=ProviderType.CUSTOM.value,
+        encrypted_config=json.dumps({'openai_api_key': valid_openai_api_key}),
+        is_valid=True,
+    )
+
+
+def get_mock_openai_model(model_name):
+    model_kwargs = ModelKwargs(
+        max_tokens=10,
+        temperature=0
+    )
+    model_name = model_name
+    valid_openai_api_key = os.environ['OPENAI_API_KEY']
+    openai_provider = OpenAIProvider(provider=get_mock_provider(valid_openai_api_key))
+    return OpenAIModel(
+        model_provider=openai_provider,
+        name=model_name,
+        model_kwargs=model_kwargs
+    )
+
+
+def decrypt_side_effect(tenant_id, encrypted_openai_api_key):
+    return encrypted_openai_api_key
+
+@patch('core.helper.encrypter.decrypt_token', side_effect=decrypt_side_effect)
+def test_get_num_tokens(mock_decrypt):
+    openai_model = get_mock_openai_model('gpt-3.5-turbo-instruct')
+    rst = openai_model.get_num_tokens([PromptMessage(content='you are a kindness Assistant.')])
+    assert rst == 6
+
+
+@patch('core.helper.encrypter.decrypt_token', side_effect=decrypt_side_effect)
+def test_chat_get_num_tokens(mock_decrypt):
+    openai_model = get_mock_openai_model('gpt-3.5-turbo')
+    rst = openai_model.get_num_tokens([
+        PromptMessage(type=MessageType.SYSTEM, content='you are a kindness Assistant.'),
+        PromptMessage(type=MessageType.USER, content='Who is your manufacturer?')
+    ])
+    assert rst == 22
+
+
+@patch('core.helper.encrypter.decrypt_token', side_effect=decrypt_side_effect)
+def test_run(mock_decrypt, mocker):
+    mocker.patch('core.model_providers.providers.base.BaseModelProvider.update_last_used', return_value=None)
+
+    openai_model = get_mock_openai_model('gpt-3.5-turbo-instruct')
+    rst = openai_model.run(
+        [PromptMessage(content='Human: Are you Human? you MUST only answer `y` or `n`? \nAssistant: ')],
+        stop=['\nHuman:'],
+    )
+    assert len(rst.content) > 0
+    assert rst.content.strip() == 'n'
+
+
+@patch('core.helper.encrypter.decrypt_token', side_effect=decrypt_side_effect)
+def test_chat_run(mock_decrypt, mocker):
+    mocker.patch('core.model_providers.providers.base.BaseModelProvider.update_last_used', return_value=None)
+
+    openai_model = get_mock_openai_model('gpt-3.5-turbo')
+    messages = [PromptMessage(content='Human: Are you Human? you MUST only answer `y` or `n`? \nAssistant: ')]
+    rst = openai_model.run(
+        messages,
+        stop=['\nHuman:'],
+    )
+    assert len(rst.content) > 0
+
+```
+
+## High-Level Overview
+
+This file (`test_openai_model.py`) is located at `api/tests/integration_tests/models/llm` and contains 84 lines of code.
+
+## Detailed Code Analysis
+
+### Functions Defined (7)
+
+- `get_mock_provider()`
+- `get_mock_openai_model()`
+- `decrypt_side_effect()`
+- `test_get_num_tokens()`
+- `test_chat_get_num_tokens()`
+- `test_run()`
+- `test_chat_run()`
+
+### Dependencies (16)
+
+- `Generation,`
+- `ModelKwargs`
+- `OpenAIModel`
+- `OpenAIProvider`
+- `PromptMessage,`
+- `Provider,`
+- `core.model_providers.models.entity.message`
+- `core.model_providers.models.entity.model_params`
+- `core.model_providers.models.llm.openai_model`
+- `core.model_providers.providers.openai_provider`
+- `json`
+- `langchain.schema`
+- `models.provider`
+- `os`
+- `patch`
+
+*...and 1 more imports*
+
+## Keywords and Identifiers
+
+This file defines or uses 26 significant identifiers. See `test_openai_model.py_kw.md` for the complete keyword index.
+
+## Related Files
+
+- Parent directory: `api/tests/integration_tests/models/llm/`
+- See folder index: `api/tests/integration_tests/models/llm/index.md`
+
+## Usage and Examples
+
+Refer to the original source code above for implementation details and usage patterns.
+
+## Performance and Security Notes
+
+**Performance**: File size is 3077 bytes. Review for optimization opportunities based on project requirements.
+
+**Security**: Always validate inputs and handle errors appropriately. Review for sensitive data exposure.
+
+## Testing
+
+To test or use this file:
+1. Ensure all dependencies are installed
+2. Follow project-specific testing guidelines
+3. Run project test suite if available
+
+---
+*Generated by Repo Book Generator v1.0.0*
